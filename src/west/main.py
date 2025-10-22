@@ -73,7 +73,7 @@ class WestHelpAction(argparse.Action):
         parser.exit()
 
 
-class WestArgumentParser(argparse.ArgumentParser):
+class WestArgumentParser():
     # The argparse module is infuriatingly coy about its parser and
     # help formatting APIs, marking almost everything you need to
     # customize help output an "implementation detail". Even accessing
