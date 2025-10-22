@@ -286,7 +286,7 @@ class Status(WestCommand):
             _git(project, 'status', extra_args=user_args)
 
 
-class Update(WestCommand):
+class Update():
     # Commit comment
     def __init__(self):
         super().__init__(
