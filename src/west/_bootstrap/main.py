@@ -134,7 +134,7 @@ def clone(desc, url, rev, dest, exist_ok=False):
     except subprocess.CalledProcessError:
         pass
 
-    if local_rev or is_sha:
+    if is_sha or local_rev:
         subprocess.check_call(('git', 'checkout', rev), cwd=dest)
     else:
         subprocess.check_call(('git', 'checkout', 'FETCH_HEAD'), cwd=dest)
