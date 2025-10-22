@@ -889,15 +889,8 @@ def _checkout(project, revision):
 
 
 def _checkout_detach(project, revision):
-    _inf(project,
-         "Checking out revision '{}' as detached HEAD in {{name_and_path}}"
-         .format(_sha(project, revision)))
-    _git(project, 'checkout --detach --quiet ' + revision)
-    # The checkout above was quiet to avoid multi line spamming when checking
-    # out in detached HEAD in each project.
-    # However the final line 'HEAD is now at ....' is still desired to print.
-    print('HEAD is now at ' + _git(project, 'log --oneline -1',
-                                   capture_stdout=True).stdout)
+    _inf(project, 'Checking out {} in detached HEAD state for {{name_and_path}}'.format(revision))
+    _git(project, 'checkout --detach {}'.format(revision))
 
 
 def _west_project():
