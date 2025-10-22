@@ -60,23 +60,6 @@ class Manifest:
     from_file and from_data helper methods.'''
 
     @staticmethod
-    def from_file(source_file=None, sections=MANIFEST_SECTIONS):
-        '''Create and return a new Manifest object given a source YAML file.
-
-        :param source_file: Path to a YAML file containing the manifest.
-        :param sections: Only parse specified sections from YAML file,
-                         default: all sections are parsed.
-
-        If source_file is None, the value returned by manifest_path()
-        is used.
-
-        Raises MalformedManifest in case of validation errors.
-        Raises MalformedConfig in case of missing configuration settings.'''
-        if source_file is None:
-            source_file = manifest_path()
-        return Manifest(source_file=source_file, sections=sections)
-
-    @staticmethod
     def from_data(source_data, sections=MANIFEST_SECTIONS):
         '''Create and return a new Manifest object given parsed YAML data.
 
