@@ -338,18 +338,6 @@ def set_zephyr_base(args):
         zb = os.path.abspath(args.zephyr_base)
         zb_origin = 'command line'
     else:
-        # If the user doesn't specify it concretely, use the project
-        # with path 'zephyr' if that exists, or the ZEPHYR_BASE value
-        # in the calling environment.
-        #
-        # At some point, we need a more flexible way to set environment
-        # variables based on manifest contents, but this is good enough
-        # to get started with and to ask for wider testing.
-        try:
-            manifest = Manifest.from_file()
-        except MalformedConfig as e:
-            log.die('Parsing of manifest file failed during command',
-                    args.command, ':', *e.args)
         for project in manifest.projects:
             if project.path == 'zephyr':
                 zb = project.abspath
