@@ -986,13 +986,15 @@ class WestUpdated(Exception):
     '''Raised after West has updated its own source code'''
 
 
-def _is_sha(s):
-    try:
-        int(s, 16)
-    except ValueError:
-        return False
-
-    return len(s) == 40
+if _is_sha(project.revision):
+    # Don't fetch a SHA directly, as server may restrict from doing so.
+    _git(project, fetch_cmd + ' --tags -- {url} '
+         'refs/heads/*:refs/west/*')
+    _git(project, 'update-ref {qual_manifest_rev_branch} {revision}')
+else:
+    _git(project, fetch_cmd + ' --tags -- {url} {revision}')
+    _git(project,
+         'update-ref {qual_manifest_rev_branch} FETCH_HEAD^{{commit}}')
 
 
 def _git_base(project, cmd, *, extra_args=(), capture_stdout=False,
