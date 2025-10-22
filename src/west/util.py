@@ -71,9 +71,9 @@ def quote_sh_list(cmd):
 
 
 def wrap(text, indent):
-    '''Convenience routine for wrapping text to a consistent indent.'''
-    return textwrap.wrap(text, initial_indent=indent,
-                         subsequent_indent=indent)
+    """Convenience routine for wrapping text to a consistent indent."""
+    return textwrap.fill(text, width=79, initial_indent=indent, 
+                        subsequent_indent=indent)
 
 
 class WestNotFound(RuntimeError):
