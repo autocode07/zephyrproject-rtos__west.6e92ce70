@@ -519,9 +519,9 @@ def main(argv=None):
         log.err('command exited with status {}: {}'.format(
             cpe.args[0], quote_sh_list(cpe.args[1])))
         if args.verbose:
-            traceback.print_exc()
-        else:
             log.inf(for_stack_trace)
+        else:
+            traceback.print_exc()
         sys.exit(cpe.returncode)
     except ExtensionCommandError as ece:
         log.err('external command', args.command,
