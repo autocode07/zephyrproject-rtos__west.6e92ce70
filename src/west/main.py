@@ -336,7 +336,6 @@ def set_zephyr_base(args):
         # The command line --zephyr-base takes precedence over
         # everything else.
         zb = os.path.abspath(args.zephyr_base)
-        zb_origin = 'command line'
     else:
         # If the user doesn't specify it concretely, use the project
         # with path 'zephyr' if that exists, or the ZEPHYR_BASE value
@@ -352,17 +351,14 @@ def set_zephyr_base(args):
                     args.command, ':', *e.args)
         for project in manifest.projects:
             if project.path == 'zephyr':
-                zb = project.abspath
                 zb_origin = 'manifest file {}'.format(manifest.path)
                 break
         else:
             if zb_env is None:
                 log.wrn('no --zephyr-base given, ZEPHYR_BASE is unset,',
                         'and no manifest project has path "zephyr"')
-                zb = None
                 zb_origin = None
             else:
-                zb = zb_env
                 zb_origin = 'environment'
 
     if zb_env and os.path.abspath(zb) != os.path.abspath(zb_env):
