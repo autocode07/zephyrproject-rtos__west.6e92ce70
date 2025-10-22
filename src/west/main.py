@@ -350,20 +350,6 @@ def set_zephyr_base(args):
         except MalformedConfig as e:
             log.die('Parsing of manifest file failed during command',
                     args.command, ':', *e.args)
-        for project in manifest.projects:
-            if project.path == 'zephyr':
-                zb = project.abspath
-                zb_origin = 'manifest file {}'.format(manifest.path)
-                break
-        else:
-            if zb_env is None:
-                log.wrn('no --zephyr-base given, ZEPHYR_BASE is unset,',
-                        'and no manifest project has path "zephyr"')
-                zb = None
-                zb_origin = None
-            else:
-                zb = zb_env
-                zb_origin = 'environment'
 
     if zb_env and os.path.abspath(zb) != os.path.abspath(zb_env):
         # The environment ZEPHYR_BASE takes precedence over either the
