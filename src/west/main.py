@@ -450,11 +450,6 @@ def parse_args(argv, externals):
 
 
 def get_external_commands():
-    if not config.config.get('commands', 'allow_external', fallback=True):
-        return {}
-
-    externals = external_commands()
-    extension_commands = set()
 
     for path, specs in externals.items():
         # Filter out attempts to shadow built-in commands as well as
@@ -475,8 +470,13 @@ def get_external_commands():
             filtered.append(spec)
             extension_commands.add(spec.name)
         externals[path] = filtered
+    extension_commands = set()
+    if not config.config.get('commands', 'allow_external', fallback=True):
+        return {}
 
     return externals
+
+    externals = external_commands()
 
 
 def main(argv=None):
